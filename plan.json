@@ -1,0 +1,139 @@
+{
+  "equity_ref_usd": 100000,
+  "max_total_notional_frac": 0.1,
+  "steps": [
+    {
+      "min_qty": "1",
+      "n": 1,
+      "notional_usd": 856,
+      "qty": "800",
+      "qty_increment": "1",
+      "rationale": "long EUR, diversify away from USD, tightest major spread",
+      "ref_price": 1.0698,
+      "side": "buy",
+      "symbol": "EUR-USD.MASSIVE_FX"
+    },
+    {
+      "min_qty": "1",
+      "n": 2,
+      "notional_usd": 831,
+      "qty": "650",
+      "qty_increment": "1",
+      "rationale": "long GBP major, second USD-diversification leg",
+      "ref_price": 1.2788,
+      "side": "buy",
+      "symbol": "GBP-USD.MASSIVE_FX"
+    },
+    {
+      "min_qty": "1",
+      "n": 3,
+      "notional_usd": 781,
+      "qty": "1200",
+      "qty_increment": "1",
+      "rationale": "long AUD commodity/carry currency",
+      "ref_price": 0.651,
+      "side": "buy",
+      "symbol": "AUD-USD.MASSIVE_FX"
+    },
+    {
+      "min_qty": "1",
+      "n": 4,
+      "notional_usd": 800,
+      "qty": "800",
+      "qty_increment": "1",
+      "rationale": "long JPY safe-haven hedge against risk-off USD strength elsewhere",
+      "ref_price": 161.92,
+      "side": "sell",
+      "symbol": "USD-JPY.MASSIVE_FX"
+    },
+    {
+      "min_qty": "1",
+      "n": 5,
+      "notional_usd": 800,
+      "qty": "800",
+      "qty_increment": "1",
+      "rationale": "long USD vs low-yield CHF carry, offsets short-USD legs",
+      "ref_price": 0.8628,
+      "side": "buy",
+      "symbol": "USD-CHF.MASSIVE_FX"
+    },
+    {
+      "min_qty": "1",
+      "n": 6,
+      "notional_usd": 800,
+      "qty": "800",
+      "qty_increment": "1",
+      "rationale": "long USD vs CAD, second offset leg",
+      "ref_price": 1.4344,
+      "side": "buy",
+      "symbol": "USD-CAD.MASSIVE_FX"
+    },
+    {
+      "min_qty": "1",
+      "n": 7,
+      "notional_usd": 481,
+      "qty": "450",
+      "qty_increment": "1",
+      "rationale": "EUR/JPY carry cross, no direct USD exposure",
+      "ref_price": 173.23,
+      "side": "buy",
+      "symbol": "EUR-JPY.MASSIVE_FX"
+    },
+    {
+      "min_qty": "1",
+      "n": 8,
+      "notional_usd": 481,
+      "qty": "450",
+      "qty_increment": "1",
+      "rationale": "short EUR/GBP cross, balances long EUR and long GBP legs",
+      "ref_price": 0.8366,
+      "side": "sell",
+      "symbol": "EUR-GBP.MASSIVE_FX"
+    },
+    {
+      "min_qty": "4",
+      "n": 9,
+      "notional_usd": 428,
+      "qty": "400",
+      "qty_increment": "0.00000001",
+      "rationale": "second EUR tranche on Kraken venue, splits fill/volume-cap risk",
+      "ref_price": 1.0698,
+      "side": "buy",
+      "symbol": "EUR-USD.KRAKEN"
+    },
+    {
+      "min_qty": "4",
+      "n": 10,
+      "notional_usd": 409,
+      "qty": "320",
+      "qty_increment": "0.00000001",
+      "rationale": "second GBP tranche on Kraken venue",
+      "ref_price": 1.2788,
+      "side": "buy",
+      "symbol": "GBP-USD.KRAKEN"
+    },
+    {
+      "min_qty": "7",
+      "n": 11,
+      "notional_usd": 391,
+      "qty": "600",
+      "qty_increment": "0.00000001",
+      "rationale": "second AUD tranche on Kraken venue",
+      "ref_price": 0.651,
+      "side": "buy",
+      "symbol": "AUD-USD.KRAKEN"
+    },
+    {
+      "min_qty": "5",
+      "n": 12,
+      "notional_usd": 400,
+      "qty": "400",
+      "qty_increment": "0.00000001",
+      "rationale": "second USD/CHF carry tranche on Kraken venue, keeps net USD tilt small",
+      "ref_price": 0.8628,
+      "side": "buy",
+      "symbol": "USD-CHF.KRAKEN"
+    }
+  ],
+  "strategy": "Steady Pip Ledger: diversified major-pair carry/diversification basket sized for MPPM(gamma=10). Total planned notional about $7.5k on $100k paper equity (under 8%), each order under 1% of equity and far below the venue 25% cap, margin at 5% on majors so liquidation is remote. Slight short-USD tilt (long EUR/GBP/AUD) partly offset by long USD-CHF/USD-CAD, plus EUR crosses, so no single currency move dominates. USD-MXN is excluded (wider spread, 10% margin, higher volatility). Reference prices 2026-12-28 from open.er-api.com (USD base, updated 2026-12-28T00:02Z): EUR-USD 1.0698, GBP-USD 1.2788, AUD-USD 0.6510, USD-CAD 1.4344, USD-CHF 0.8628, USD-JPY 161.92, EUR-JPY 173.23, EUR-GBP 0.8366. Quantities respect each instrument min_qty/qty_increment checked live via GET /v1/instruments?asset_class=fx on 2026-12-28 (MASSIVE_FX qty_increment 1, min_qty 1; KRAKEN fractional, min_qty 4-7)."
+}
